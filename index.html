@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#10191e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CASTOFF 03">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<title>CASTOFF 03</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;position:fixed;inset:0;background:#10191e;color:#ede8d8;font:600 16px system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+main{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}
+section{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#10191e;padding:16px}
+[hidden],#rotate{display:none}
+img{width:min(17vh,84px)}
+h1{font-size:clamp(34px,10vh,62px);letter-spacing:-.06em;line-height:1;margin:10px 0 20px;font-weight:950}
+p{margin:12px auto;font:600 13px ui-monospace,monospace;max-width:36em;color:#d4dedb}
+button{color:#10191e;background:#ffb433;border:0;padding:14px 36px;font:800 16px system-ui,sans-serif;touch-action:manipulation}
+#install{background:transparent;color:#72f5db;font-size:12px;padding:8px 26px;margin-top:4px}
+progress{accent-color:#ffb433;width:220px;height:7px}
+#update{position:absolute;top:3%;left:50%;transform:translateX(-50%);pointer-events:none;background:#10191e;color:#72f5db;padding:6px}
+@media (orientation:portrait){#rotate{display:grid}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="game" tabindex="0" aria-label="CASTOFF 03"></canvas>
+<section id="boot">
+<img src="./apple-touch-icon.png" alt="">
+<h1>CASTOFF 03</h1>
+<button id="start">PLAY CASTOFF</button>
+<button id="install" hidden>ENABLE OFFLINE PLAY</button>
+<progress id="progress" max="1" hidden></progress>
+<p id="status" role="status">For offline play, add to your Home Screen and launch there while connected.</p>
+</section>
+<section id="rotate"><img src="./apple-touch-icon.png" alt=""><h1>CASTOFF 03</h1><p>Turn your phone sideways to play.</p></section>
+<p id="update" hidden>Update ready. Reopen after your run.</p>
+</main>
+<script src="./launch.js"></script>
+</body></html>

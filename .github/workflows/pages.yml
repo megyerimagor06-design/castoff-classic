@@ -1,0 +1,57 @@
+name: Publish CASTOFF 03
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: castoff-pages
+  cancel-in-progress: false
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore and verify the compiled game
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site/Build
+          cp index.html launch.js app.webmanifest apple-touch-icon.png icon-192.png icon-512.png sw.js site/
+          cp Build/Web.framework.js Build/Web.loader.js site/Build/
+          gzip -dc Build/Web.data.gz > site/Build/Web.data
+          gzip -dc Build/Web.wasm.gz > site/Build/Web.wasm
+          cd site
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          worker = pathlib.Path('sw.js').read_text()
+          files = json.JSONDecoder().raw_decode(worker.split('const files = ', 1)[1])[0]
+          actual = {f.as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+                    for f in pathlib.Path('.').rglob('*') if f.is_file() and f.name != 'sw.js'}
+          if len(actual) != 10 or actual != files:
+              raise SystemExit('Build manifest mismatch')
+          print('All game assets verified')
+          PY
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: site
+          retention-days: 1
+  publish:
+    needs: assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+
