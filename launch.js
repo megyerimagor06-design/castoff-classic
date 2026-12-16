@@ -118,7 +118,10 @@ async function prepare() {
         streamingAssetsUrl:'StreamingAssets',
         companyName:'Castoff', productName:'CASTOFF', productVersion:'03',
         autoSyncPersistentDataPath:true,
-        devicePixelRatio:Math.min(devicePixelRatio || 1, 1.0)
+        // Keep type and controls sharp on Retina. Bound the total canvas cost
+        // on larger devices independently of the 3D resolution in the player.
+        devicePixelRatio:Math.min(window.devicePixelRatio || 1, 1.8,
+          Math.max(1, Math.sqrt(1300000 / Math.max(1, canvas.clientWidth * canvas.clientHeight))))
       }, p => { bar.value = p; });
       protectRaid(game);
       byId('boot').hidden = true;
