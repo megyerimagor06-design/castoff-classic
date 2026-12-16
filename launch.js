@@ -8,6 +8,28 @@ const revealUpdate = () => {
   note.hidden = false;
   setTimeout(() => {note.hidden = true;}, 6000);
 };
+// Unity can keep simulating under the portrait cover, or miss a tab freeze.
+// Send one checkpoint request per interruption. Only RESUME restarts a raid.
+function protectRaid(game) {
+  const portrait = matchMedia('(orientation: portrait)');
+  let suspended = false;
+  function suspend() {
+    if (suspended) return;
+    game.SendMessage('Game', 'SuspendWebRaid');
+    suspended = true;
+  }
+  function sync() {
+    if (document.hidden || portrait.matches) suspend();
+    else suspended = false;
+  }
+  document.addEventListener('visibilitychange', sync);
+  document.addEventListener('freeze', suspend);
+  document.addEventListener('resume', sync);
+  window.addEventListener('pagehide', suspend);
+  window.addEventListener('pageshow', sync);
+  portrait.addEventListener('change', sync);
+  sync();
+}
 function failed(error) {
   console.error(error);
   byId('boot').hidden = false;
@@ -89,7 +111,7 @@ async function prepare() {
     statusLine.textContent = 'Starting the foundry…';
     canvas.focus();
     try {
-      await createUnityInstance(canvas, {
+      const game = await createUnityInstance(canvas, {
         dataUrl:'./Build/Web.data',
         frameworkUrl:'./Build/Web.framework.js',
         codeUrl:'./Build/Web.wasm',
@@ -98,6 +120,7 @@ async function prepare() {
         autoSyncPersistentDataPath:true,
         devicePixelRatio:Math.min(devicePixelRatio || 1, 1.0)
       }, p => { bar.value = p; });
+      protectRaid(game);
       byId('boot').hidden = true;
       canvas.focus();
     } catch (e) { failed(e); }
