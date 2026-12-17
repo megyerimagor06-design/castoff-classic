@@ -32,7 +32,7 @@ jobs:
           files = json.JSONDecoder().raw_decode(worker.split('const files = ', 1)[1])[0]
           actual = {f.as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
                     for f in pathlib.Path('.').rglob('*') if f.is_file() and f.name != 'sw.js'}
-          if len(actual) != 10 or actual != files:
+          if len(actual) != 11 or actual != files:
               raise SystemExit('Build manifest mismatch')
           print('All game assets verified')
           PY
