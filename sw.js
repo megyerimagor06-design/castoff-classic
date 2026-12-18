@@ -1,12 +1,12 @@
 'use strict';
 // A new worker waits until the previous game's windows are closed.
 const prefix = 'castoff03-web-';
-const cacheName = prefix + '41630d0aa3aa7c10';
+const cacheName = prefix + '23570e272c199c6b';
 const files = {
-  "Build/Web.data": "ae3901627d147b84a68564b2ed6b5188cad445f3605fdff8df813a276da3145e",
-  "Build/Web.wasm": "2acc9f46574f0ac588125a6152e2bd87677c9f6c81ea3ececc69cff32fc6483b",
-  "Build/Web.framework.js": "debaa015aab051589f317510de4811d0a75b4af5667167c5faea9b49a59a5752",
-  "Build/Web.loader.js": "e570073ab194c83e1dee203a4531226b13292933f58c8e403e3e7eff73563d85",
+  "Build/Web.data": "d45255374efee165cfa94dcf0f9f805df6fbbaa143f031851f2e9cfbfaebd35a",
+  "Build/Web.wasm": "e0e8fb851bfdad158a33e86559be23c602a4eda2fd920a195ab57d2511d81e4f",
+  "Build/Web.framework.js": "7eea947e912d0c3eeebeb5abdf612d83b215c0484bb557a2b59db78370c45aa1",
+  "Build/Web.loader.js": "2bbdd30a8352048083ac9ab2ad310ce86f05d7716581e3f347b92f1f3c59b76e",
   "apple-touch-icon.png": "5eb6beafbc963727c67dd0d27565910a62608e06ea7bf007f09d0c1fe19f43a3",
   "icon-192.png": "e864d7e2349cb777f2df81ca776c7ed69b960f78ee2db2f4175ab1a76cedeaf1",
   "icon-512.png": "5aee880301aeb1c02f20aeacc02a3790e29fd7a4ab9120e49b503ff441321307",
